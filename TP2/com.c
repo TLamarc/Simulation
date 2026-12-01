@@ -1,5 +1,4 @@
 #include <stdio.h>
-#define 300000000
 
 extern double s10, s11, s12, s20, s21, s22;
 
@@ -19,8 +18,10 @@ int main(void)
     double checksum = 0.0;
 
     for (unsigned long long i = 0; i < 1000000000ULL; i++) {
-        printf("%.10f \n", MRG32k3a());
+        checksum += MRG32k3a();
     }
+
+    printf("checksum = %a\n", checksum);
 
 
 
